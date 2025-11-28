@@ -1,0 +1,24 @@
+{
+  "commands": {
+    "run code": "runCode",
+    "execute": "runCode",
+    "open sidebar": "toggleSidebar",
+    "close sidebar": "toggleSidebar",
+    "hide sidebar": "toggleSidebar",
+    "show sidebar": "toggleSidebar",
+    "light theme": "changeTheme:light",
+    "dark theme": "changeTheme:dark",
+    "create file": "createNewFile",
+    "new file": "createNewFile",
+    "stop listening": "stopListening",
+    "start listening": "startListening",
+    "body": "insertBody",
+    "end": "insertEnd",
+    "bracket open": "insertBracketOpen",
+    "bracket close": "insertBracketClose",
+    "curly open": "insertCurlyOpen",
+    "curly close": "insertCurlyClose",
+    "semicolon": "insertSemicolon",
+    "new line": "insertNewLine"
+  }
+}

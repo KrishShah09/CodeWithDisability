@@ -1,0 +1,50 @@
+.editor-container {
+  display: flex;
+  background-color: #2e2e2e;
+  color: white;
+  height: 100%;
+  border: 1px solid #ccc;
+}
+
+.line-numbers {
+  background-color: #1e1e1e;
+  padding: 10px;
+  text-align: right;
+  user-select: none;
+  font-family: monospace;
+}
+
+.line-number {
+  color: #888;
+  line-height: 1.6em;
+}
+
+.code-textarea {
+  flex: 1;
+  background-color: #2e2e2e;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  white-space: pre;
+  line-height: 1.6em;
+}
+
+.code-textarea:focus {
+  outline: none;
+}
+
+.code-textarea::-webkit-scrollbar {
+  width: 10px;
+}
+
+.code-textarea::-webkit-scrollbar-thumb {
+  background-color: #888;
+}
+
+.code-textarea::-webkit-scrollbar-track {
+  background-color: #333;
+}

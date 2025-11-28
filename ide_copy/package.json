@@ -1,0 +1,105 @@
+{
+  "name": "ide",
+  "private": true,
+  "main": "electron/main.js",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "concurrently \"vite dev\" ",
+    "build": "vite build && electron-builder",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start": "electron .",
+    "package": "electron-builder --dir",
+    "make": "electron-builder"
+  },
+  "build": {
+    "asar": true,
+    "appId": "com.ide.app",
+    "productName": "IDE",
+    "extraResources": [
+      {
+        "from": "target/classes",
+        "to": "bin/classes"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!node_modules/**/*",
+      "!src/**/*",
+      "!public/**/*",
+      "!target/**/*",
+      "!**/*.map"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IDE"
+    },
+    "squirrelWindows": {
+      "artifactName": "${productName}-${version}.${ext}",
+      "iconUrl": "https://your-website.com/path-to-icon.ico",
+      "remoteReleases": "https://your-website.com/download",
+      "msi": true,
+      "useAppIdAsId": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "electron-updater": "^6.3.9",
+    "ide": "file:",
+    "lucide-react": "^0.479.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.3.0",
+    "react-speech-recognition": "^4.0.0",
+    "regenerator-runtime": "^0.14.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.1",
+    "electron-builder": "^25.1.8",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "vite": "^6.2.0",
+    "vite-plugin-electron": "^0.29.0",
+    "wait-on": "^8.0.2",
+    "web-vitals": "^4.2.4"
+  }
+}
